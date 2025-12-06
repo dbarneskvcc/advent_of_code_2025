@@ -25,7 +25,52 @@ class Day1:
     def solve_problem_1(self):
         """Solve problem 1"""
 
-        self.ui.print_warning("Solution not implemented yet.")
+        # Accumulator the total of concatenated numbers.
+        total = 0
+        # Get the lines of input
+        # lines = self.file_reader.read_lines("day1/sample.txt")
+        lines = self.file_reader.read_lines("day1/input.txt")
+
+        current = 50
+
+        for line in lines:
+            direction = line[0]
+            amount = int(line[1:])
+
+            amount = amount % 100
+
+            if direction == "R":
+                current += amount
+                current = current % 100
+
+            elif direction == "L":
+                # current -= amount
+                # if current < 0:
+                #     offset = abs(current) % 100
+                #     current = 100 - offset
+
+                if amount > current:
+                    current = 100 - ((amount - current) % 100)
+                else:
+                    current -= amount
+
+                # while current < 0:
+                #     current += 100
+
+            else:
+                print("Unknown direction")
+                break
+
+            if current == 0:
+                total += 1
+
+            # print(direction)
+            # print(amount)
+            # print(current)
+            # print()
+
+        # Print success of value.
+        self.ui.print_success(f"The total is: {total}")
 
     def solve_problem_2(self):
         """Solve problem 2"""
